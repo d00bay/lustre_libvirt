@@ -1,4 +1,4 @@
-# lustre_libvirt
+# Lustre cluster on libvirt
 Instructions to set up a cluster using libvirt
 
 Setting up a client-mds-2 oss Lustre cluster using libvirt guests 
@@ -16,12 +16,16 @@ Setting up a client-mds-2 oss Lustre cluster using libvirt guests
    `
 3. Install first guest
    `virt-install --name client --ram 2048 --vcpus 2 --disk path=/var/lib/libvirt/images/client.qcow2,size=20 --os-variant rocky8 --network bridge=virbr0 --location /tmp/Rocky-8.10-x86_64-minimal.iso --graphics none --console pty,target_type=serial --extra-args="console=ttyS0"`
+   
    Walk through the install steps at the console
+
    Configure dnf to get the required dependencies
+
    `dnf install epel-release
    dnf config-manager --set-enabled powertools
    dnf update
-   dnf group install "Development Tools"
-   dnf install libmount-devel
+   dnf group install -y "Development Tools"
+   dnf instal -y libmount-devel libyaml-devel json-c-devel`
+   
 5. Install lustre on first guest
    
